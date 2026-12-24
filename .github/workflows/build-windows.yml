@@ -34,7 +34,7 @@ jobs:
         run: choco install innosetup --yes --no-progress
       - name: Build installer
         shell: cmd
-        run: '"C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe" installer\\ZeroHelp.iss'
+        run: '"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" ZeroHelp\installer\ZeroHelp.iss'
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
