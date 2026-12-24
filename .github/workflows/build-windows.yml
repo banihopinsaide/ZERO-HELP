@@ -18,6 +18,7 @@ jobs:
         run: |
           certutil -decode source_bundle.b64 source_bundle.tar.gz
           tar -xzf source_bundle.tar.gz
+          Copy-Item -Force ZeroHelp\\src\\zero_help.py src\\zero_help.py
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
