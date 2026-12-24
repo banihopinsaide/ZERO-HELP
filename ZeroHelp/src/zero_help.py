@@ -97,12 +97,12 @@ class ZeroHelp(tk.Tk):
         self.geometry("1240x800")
         self.minsize(1000,680)
         self.configure(bg="#101014")
-        self.red="#ed3038"; self.panel="#17171d"; self.card="#222229"
+        self.red="#ed3038"; self.panel="#17171d"; self.card_color="#222229"
         self.fg="#f4f4f5"; self.muted="#a3a3ad"; self.line="#34343d"
         self.style=ttk.Style(self); self.style.theme_use("clam")
-        self.style.configure("TCombobox",fieldbackground=self.card,background=self.card,foreground=self.fg)
-        self.style.configure("TEntry",fieldbackground=self.card,foreground=self.fg)
-        self.style.configure("Treeview",background=self.card,fieldbackground=self.card,foreground=self.fg,rowheight=28)
+        self.style.configure("TCombobox",fieldbackground=self.card_color,background=self.card_color,foreground=self.fg)
+        self.style.configure("TEntry",fieldbackground=self.card_color,foreground=self.fg)
+        self.style.configure("Treeview",background=self.card_color,fieldbackground=self.card_color,foreground=self.fg,rowheight=28)
         self.style.configure("Treeview.Heading",background="#303038",foreground=self.fg)
         self.current="Главная"
         self.build_shell(); self.show_page("Главная")
@@ -132,10 +132,10 @@ class ZeroHelp(tk.Tk):
         if subtitle: tk.Label(self.content,text=subtitle,bg="#101014",fg=self.muted,font=("Segoe UI",10),wraplength=900,justify="left").pack(anchor="w",pady=(5,18))
 
     def card(self,parent,title,description=None):
-        f=tk.Frame(parent,bg=self.card,highlightthickness=1,highlightbackground=self.line)
+        f=tk.Frame(parent,bg=self.card_color,highlightthickness=1,highlightbackground=self.line)
         f.pack(fill="x",pady=7)
-        tk.Label(f,text=title,bg=self.card,fg=self.fg,font=("Segoe UI",12,"bold")).pack(anchor="w",padx=16,pady=(13,3))
-        if description: tk.Label(f,text=description,bg=self.card,fg=self.muted,font=("Segoe UI",9),wraplength=900,justify="left").pack(anchor="w",padx=16,pady=(0,13))
+        tk.Label(f,text=title,bg=self.card_color,fg=self.fg,font=("Segoe UI",12,"bold")).pack(anchor="w",padx=16,pady=(13,3))
+        if description: tk.Label(f,text=description,bg=self.card_color,fg=self.muted,font=("Segoe UI",9),wraplength=900,justify="left").pack(anchor="w",padx=16,pady=(0,13))
         return f
 
     def button(self,parent,text,command,primary=False):
@@ -144,8 +144,8 @@ class ZeroHelp(tk.Tk):
             font=("Segoe UI",9,"bold"),cursor="hand2")
 
     def field(self,parent,label,value,on_change,choices=None,width=34):
-        row=tk.Frame(parent,bg=self.card); row.pack(fill="x",padx=16,pady=6)
-        tk.Label(row,text=label,bg=self.card,fg=self.muted,width=23,anchor="w").pack(side="left")
+        row=tk.Frame(parent,bg=self.card_color); row.pack(fill="x",padx=16,pady=6)
+        tk.Label(row,text=label,bg=self.card_color,fg=self.muted,width=23,anchor="w").pack(side="left")
         var=tk.StringVar(value=str(value))
         if choices: w=ttk.Combobox(row,textvariable=var,values=choices,state="readonly",width=width)
         else: w=tk.Entry(row,textvariable=var,bg="#17171c",fg=self.fg,insertbackground="white",relief="flat",width=width)
@@ -167,15 +167,15 @@ class ZeroHelp(tk.Tk):
         self.heading("Главная","ZERO HELP — локальный центр игровых профилей и пользовательских интерфейсных концепций.")
         p=self.active_profile()
         f=self.card(self.content,"Активный профиль",f"{p.get('name','Без имени')}  •  {p.get('character') or 'Персонаж не указан'}" if p else "Профиль ещё не создан.")
-        row=tk.Frame(f,bg=self.card); row.pack(anchor="w",padx=16,pady=(0,14))
+        row=tk.Frame(f,bg=self.card_color); row.pack(anchor="w",padx=16,pady=(0,14))
         self.button(row,"Открыть профили",lambda:self.show_page("Профили"),True).pack(side="left",padx=(0,8))
         self.button(row,"Быстрая настройка",self.profile_wizard).pack(side="left")
         g=self.card(self.content,"Путь к игре",data.get("game_path") or "Путь к исполняемому файлу пока не указан.")
-        rowg=tk.Frame(g,bg=self.card); rowg.pack(anchor="w",padx=16,pady=(0,14))
+        rowg=tk.Frame(g,bg=self.card_color); rowg.pack(anchor="w",padx=16,pady=(0,14))
         self.button(rowg,"Выбрать EXE",self.pick_game).pack(side="left",padx=(0,8))
         self.button(rowg,"Запустить игру",self.launch_game,True).pack(side="left")
         s=self.card(self.content,"Рабочее пространство",f"Сборок: {len(data['packs'])}   •   Композиций: {len(data['compositions'])}   •   Записей базы: {len(data['database'])}")
-        row=tk.Frame(s,bg=self.card); row.pack(anchor="w",padx=16,pady=(0,14))
+        row=tk.Frame(s,bg=self.card_color); row.pack(anchor="w",padx=16,pady=(0,14))
         self.button(row,"Открыть каталог",lambda:self.show_page("Каталог сборок")).pack(side="left",padx=(0,8))
         self.button(row,"Создать композицию",lambda:self.show_page("Конструктор"),True).pack(side="left")
         self.button(self.content,"Создать резервную копию",self.do_backup).pack(anchor="w",pady=12)
@@ -202,7 +202,7 @@ class ZeroHelp(tk.Tk):
             self.card(self.content,"Пока нет профилей","Нажмите «Новый профиль», чтобы пройти мастер настройки."); return
         for i,p in enumerate(data["profiles"]):
             f=self.card(self.content,p.get("name","Профиль"),f"{p.get('character','')}  •  {p.get('server','')}  •  {p.get('faction','')}  •  {p.get('rank','')}")
-            r=tk.Frame(f,bg=self.card); r.pack(anchor="w",padx=16,pady=(0,12))
+            r=tk.Frame(f,bg=self.card_color); r.pack(anchor="w",padx=16,pady=(0,12))
             self.button(r,"Активировать",lambda n=i:self.activate_profile(n),i==data["active_profile"]).pack(side="left",padx=(0,6))
             self.button(r,"Изменить",lambda x=p:self.edit_profile(x)).pack(side="left",padx=6)
             self.button(r,"Удалить",lambda x=p:self.delete_profile(x)).pack(side="left",padx=6)
@@ -218,7 +218,7 @@ class ZeroHelp(tk.Tk):
         win=tk.Toplevel(self); win.title("Мастер игрового профиля"); win.geometry("620x690"); win.configure(bg="#101014"); win.transient(self); win.grab_set()
         tk.Label(win,text="НАСТРОЙКА ПРОФИЛЯ",bg="#101014",fg=self.fg,font=("Segoe UI",19,"bold")).pack(anchor="w",padx=24,pady=(22,4))
         tk.Label(win,text="Заполните основные данные. Их можно изменить в любое время.",bg="#101014",fg=self.muted,font=("Segoe UI",9)).pack(anchor="w",padx=24,pady=(0,14))
-        body=tk.Frame(win,bg=self.card); body.pack(fill="both",expand=True,padx=20,pady=8)
+        body=tk.Frame(win,bg=self.card_color); body.pack(fill="both",expand=True,padx=20,pady=8)
         vars={}
         fields=[
             ("Название профиля","name",None),("Имя персонажа","character",None),("Сервер","server",None),
@@ -229,7 +229,7 @@ class ZeroHelp(tk.Tk):
         ]
         for label,key,choices in fields:
             vars[key]=self.field(body,label,p.get(key,""),lambda v,k=key:p.__setitem__(k,v),choices)
-        tk.Label(body,text="Заметки",bg=self.card,fg=self.muted).pack(anchor="w",padx=16,pady=(10,3))
+        tk.Label(body,text="Заметки",bg=self.card_color,fg=self.muted).pack(anchor="w",padx=16,pady=(10,3))
         notes=tk.Text(body,height=4,bg="#17171c",fg=self.fg,insertbackground="white",relief="flat")
         notes.pack(fill="x",padx=16,pady=(0,12)); notes.insert("1.0",p.get("notes",""))
         def save():
@@ -281,8 +281,8 @@ class ZeroHelp(tk.Tk):
                 tk.Label(listing,text="Ничего не найдено.",bg="#101014",fg=self.muted).pack(anchor="w",pady=15); return
             for pack in matches:
                 f=self.card(listing,pack.get("name","Сборка"),f"{pack.get('category','')}  •  {pack.get('description','')}")
-                row=tk.Frame(f,bg=self.card); row.pack(fill="x",padx=16,pady=(0,12))
-                tk.Label(row,text="Элементы: "+", ".join(pack.get("components",[])),bg=self.card,fg=self.muted,wraplength=620,justify="left").pack(side="left",fill="x",expand=True)
+                row=tk.Frame(f,bg=self.card_color); row.pack(fill="x",padx=16,pady=(0,12))
+                tk.Label(row,text="Элементы: "+", ".join(pack.get("components",[])),bg=self.card_color,fg=self.muted,wraplength=620,justify="left").pack(side="left",fill="x",expand=True)
                 self.button(row,"★" if pack.get("favorite") else "☆",lambda x=pack:self.toggle_favorite(x)).pack(side="right",padx=3)
                 self.button(row,"В конструктор",lambda x=pack:self.add_pack_to_builder(x),True).pack(side="right",padx=3)
                 self.button(row,"Подробнее",lambda x=pack:self.pack_details(x)).pack(side="right",padx=3)
@@ -332,7 +332,7 @@ class ZeroHelp(tk.Tk):
             comp={"name":title,"pack_ids":ids,"created_at":datetime.now().isoformat(timespec="seconds")}
             data["compositions"].append(comp); save_data(); self.builder_selection=ids
             messagebox.showinfo("ZERO HELP","Композиция сохранена."); self.show_page("Конструктор")
-        row=tk.Frame(f,bg=self.card); row.pack(anchor="w",padx=16,pady=(4,14))
+        row=tk.Frame(f,bg=self.card_color); row.pack(anchor="w",padx=16,pady=(4,14))
         self.button(row,"Сохранить композицию",save_composition,True).pack(side="left",padx=(0,8))
         self.button(row,"Сбросить выбор",lambda:(setattr(self,"builder_selection",[]),self.show_page("Конструктор"))).pack(side="left")
         for comp in data["compositions"]:
