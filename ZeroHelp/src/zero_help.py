@@ -108,22 +108,68 @@ class ZeroHelp(tk.Tk):
         self.build_shell(); self.show_page("Главная")
 
     def build_shell(self):
-        top=tk.Frame(self,bg="#0b0b0e",height=72); top.pack(fill="x")
-        tk.Label(top,text="ZERO",fg=self.red,bg="#0b0b0e",font=("Segoe UI",24,"bold")).pack(side="left",padx=(24,4),pady=12)
-        tk.Label(top,text="HELP",fg=self.fg,bg="#0b0b0e",font=("Segoe UI",24,"bold")).pack(side="left",pady=12)
-        tk.Label(top,text="HASSLE 2.0  •  RED EDITION",fg=self.muted,bg="#0b0b0e",font=("Segoe UI",9,"bold")).pack(side="right",padx=24)
-        body=tk.Frame(self,bg="#101014"); body.pack(fill="both",expand=True)
-        self.nav=tk.Frame(body,bg="#15151a",width=230); self.nav.pack(side="left",fill="y"); self.nav.pack_propagate(False)
-        tk.Label(self.nav,text="РАЗДЕЛЫ",bg="#15151a",fg="#777780",font=("Segoe UI",9,"bold")).pack(anchor="w",padx=20,pady=(22,10))
-        self.nav_buttons={}
-        for name in ["Главная","Профили","Каталог сборок","Конструктор","Редактор интерфейсов","База знаний","Настройки"]:
-            b=tk.Button(self.nav,text="  "+name,anchor="w",relief="flat",bd=0,bg="#15151a",fg=self.fg,
-                activebackground="#302024",activeforeground="#fff",font=("Segoe UI",10),padx=14,pady=13,
-                command=lambda n=name:self.show_page(n))
-            b.pack(fill="x",padx=8,pady=2); self.nav_buttons[name]=b
-        tk.Label(self.nav,text="ZERO HELP  •  LOCAL EDITION",bg="#15151a",fg="#666670",font=("Segoe UI",8)).pack(side="bottom",pady=16)
-        self.content=tk.Frame(body,bg="#101014"); self.content.pack(side="left",fill="both",expand=True,padx=28,pady=24)
-
+        self.configure(bg="#0d0e12")
+        top = tk.Frame(self, bg="#111319", height=76)
+        top.pack(fill="x")
+        top.pack_propagate(False)
+        brand = tk.Frame(top, bg="#111319")
+        brand.pack(side="left", padx=25)
+        tk.Label(brand, text="ZERO", fg=self.red, bg="#111319",
+                 font=("Segoe UI", 23, "bold")).pack(side="left")
+        tk.Label(brand, text="HELP", fg="#f4f4f5", bg="#111319",
+                 font=("Segoe UI", 23, "bold")).pack(side="left", padx=(4, 0))
+        tk.Label(brand, text="  /  GAME CENTER", fg="#858995", bg="#111319",
+                 font=("Segoe UI", 8, "bold")).pack(side="left", padx=(13, 0), pady=(12, 0))
+        status = tk.Frame(top, bg="#111319")
+        status.pack(side="right", padx=25)
+        tk.Label(status, text="●", fg="#55c98b", bg="#111319",
+                 font=("Segoe UI", 10)).pack(side="left", padx=(0, 7))
+        tk.Label(status, text="ЛОКАЛЬНЫЙ РЕЖИМ", fg="#a7abb5", bg="#111319",
+                 font=("Segoe UI", 8, "bold")).pack(side="left")
+        body = tk.Frame(self, bg="#0d0e12")
+        body.pack(fill="both", expand=True)
+        self.nav = tk.Frame(body, bg="#13151b", width=246)
+        self.nav.pack(side="left", fill="y")
+        self.nav.pack_propagate(False)
+        tk.Label(self.nav, text="НАВИГАЦИЯ", bg="#13151b", fg="#737986",
+                 font=("Segoe UI", 8, "bold")).pack(anchor="w", padx=22, pady=(25, 10))
+        self.nav_buttons = {}
+        groups = [
+            ("РАБОЧЕЕ ПРОСТРАНСТВО", ["Главная", "Профили"]),
+            ("БИБЛИОТЕКА", ["Каталог сборок", "Конструктор"]),
+            ("ИНСТРУМЕНТЫ", ["Редактор интерфейсов", "База знаний"]),
+            ("ПРИЛОЖЕНИЕ", ["Настройки"])
+        ]
+        for caption, names in groups:
+            tk.Label(self.nav, text=caption, bg="#13151b", fg="#626875",
+                     font=("Segoe UI", 7, "bold")).pack(anchor="w", padx=22, pady=(17, 6))
+            for name in names:
+                b = tk.Button(self.nav, text="   " + name, anchor="w", relief="flat", bd=0,
+                    bg="#13151b", fg="#c7cad1", activebackground="#29212a",
+                    activeforeground="#ffffff", font=("Segoe UI", 10),
+                    padx=12, pady=12, cursor="hand2",
+                    command=lambda n=name: self.show_page(n))
+                b.pack(fill="x", padx=10, pady=2)
+                self.nav_buttons[name] = b
+        foot = tk.Frame(self.nav, bg="#13151b")
+        foot.pack(side="bottom", fill="x", padx=20, pady=18)
+        tk.Frame(foot, bg="#292c35", height=1).pack(fill="x", pady=(0, 12))
+        tk.Label(foot, text="ZERO HELP  •  RED EDITION", bg="#13151b",
+                 fg="#858995", font=("Segoe UI", 8, "bold")).pack(anchor="w")
+        tk.Label(foot, text="Все настройки хранятся на устройстве", bg="#13151b",
+                 fg="#626875", font=("Segoe UI", 7)).pack(anchor="w", pady=(4, 0))
+        area = tk.Frame(body, bg="#0d0e12")
+        area.pack(side="left", fill="both", expand=True)
+        self.pagebar = tk.Frame(area, bg="#111319", height=48)
+        self.pagebar.pack(fill="x")
+        self.pagebar.pack_propagate(False)
+        self.page_title = tk.Label(self.pagebar, text="ГЛАВНАЯ", bg="#111319",
+                                   fg="#e7e9ee", font=("Segoe UI", 9, "bold"))
+        self.page_title.pack(side="left", padx=28, pady=14)
+        tk.Label(self.pagebar, text="HASSLE 2.0", bg="#111319", fg="#777d89",
+                 font=("Segoe UI", 8, "bold")).pack(side="right", padx=28)
+        self.content = tk.Frame(area, bg="#0d0e12")
+        self.content.pack(side="left", fill="both", expand=True, padx=30, pady=26)
     def clear(self):
         for w in self.content.winfo_children(): w.destroy()
 
@@ -132,12 +178,20 @@ class ZeroHelp(tk.Tk):
         if subtitle: tk.Label(self.content,text=subtitle,bg="#101014",fg=self.muted,font=("Segoe UI",10),wraplength=900,justify="left").pack(anchor="w",pady=(5,18))
 
     def card(self,parent,title,description=None):
-        f=tk.Frame(parent,bg=self.card_color,highlightthickness=1,highlightbackground=self.line)
-        f.pack(fill="x",pady=7)
-        tk.Label(f,text=title,bg=self.card_color,fg=self.fg,font=("Segoe UI",12,"bold")).pack(anchor="w",padx=16,pady=(13,3))
-        if description: tk.Label(f,text=description,bg=self.card_color,fg=self.muted,font=("Segoe UI",9),wraplength=900,justify="left").pack(anchor="w",padx=16,pady=(0,13))
-        return f
-
+        outer = tk.Frame(parent, bg="#0d0e12")
+        outer.pack(fill="x", pady=7)
+        f = tk.Frame(outer, bg="#191c24", highlightthickness=1, highlightbackground="#2b303b")
+        f.pack(fill="x")
+        tk.Frame(f, bg=self.red, width=3).pack(side="left", fill="y")
+        inner = tk.Frame(f, bg="#191c24")
+        inner.pack(side="left", fill="both", expand=True)
+        tk.Label(inner, text=title, bg="#191c24", fg="#f1f2f5",
+                 font=("Segoe UI", 11, "bold")).pack(anchor="w", padx=16, pady=(13, 4))
+        if description:
+            tk.Label(inner, text=description, bg="#191c24", fg="#9da3af",
+                     font=("Segoe UI", 9), wraplength=900, justify="left").pack(
+                         anchor="w", padx=16, pady=(0, 13))
+        return inner
     def button(self,parent,text,command,primary=False):
         return tk.Button(parent,text=text,command=command,bg=self.red if primary else "#34343d",fg="white",
             activebackground="#ff5158",activeforeground="white",relief="flat",bd=0,padx=15,pady=9,
@@ -158,29 +212,70 @@ class ZeroHelp(tk.Tk):
 
     def show_page(self,name):
         self.current=name; self.clear()
+        if hasattr(self, "page_title"): self.page_title.configure(text=name.upper())
         for n,b in self.nav_buttons.items():
             b.configure(bg="#302024" if n==name else "#15151a")
         {"Главная":self.page_home,"Профили":self.page_profiles,"Каталог сборок":self.page_packs,
          "Конструктор":self.page_builder,"Редактор интерфейсов":self.page_editor,"База знаний":self.page_database,"Настройки":self.page_settings}[name]()
 
     def page_home(self):
-        self.heading("Главная","ZERO HELP — локальный центр игровых профилей и пользовательских интерфейсных концепций.")
-        p=self.active_profile()
-        f=self.card(self.content,"Активный профиль",f"{p.get('name','Без имени')}  •  {p.get('character') or 'Персонаж не указан'}" if p else "Профиль ещё не создан.")
-        row=tk.Frame(f,bg=self.card_color); row.pack(anchor="w",padx=16,pady=(0,14))
-        self.button(row,"Открыть профили",lambda:self.show_page("Профили"),True).pack(side="left",padx=(0,8))
-        self.button(row,"Быстрая настройка",self.profile_wizard).pack(side="left")
-        g=self.card(self.content,"Путь к игре",data.get("game_path") or "Путь к исполняемому файлу пока не указан.")
-        rowg=tk.Frame(g,bg=self.card_color); rowg.pack(anchor="w",padx=16,pady=(0,14))
-        self.button(rowg,"Выбрать EXE",self.pick_game).pack(side="left",padx=(0,8))
-        self.button(rowg,"Запустить игру",self.launch_game,True).pack(side="left")
-        s=self.card(self.content,"Рабочее пространство",f"Сборок: {len(data['packs'])}   •   Композиций: {len(data['compositions'])}   •   Записей базы: {len(data['database'])}")
-        row=tk.Frame(s,bg=self.card_color); row.pack(anchor="w",padx=16,pady=(0,14))
-        self.button(row,"Открыть каталог",lambda:self.show_page("Каталог сборок")).pack(side="left",padx=(0,8))
-        self.button(row,"Создать композицию",lambda:self.show_page("Конструктор"),True).pack(side="left")
-        self.button(self.content,"Создать резервную копию",self.do_backup).pack(anchor="w",pady=12)
-        tk.Label(self.content,text="Все данные хранятся локально в папке %APPDATA%\\ZeroHelp. Игровые файлы не изменяются.",bg="#101014",fg=self.muted,font=("Segoe UI",9)).pack(anchor="w",pady=10)
-
+        p = self.active_profile()
+        self.heading("Панель управления", "Добро пожаловать в ZERO HELP. Управляйте профилями, проектами и пользовательскими интерфейсами из одного места.")
+        hero = tk.Frame(self.content, bg="#1b1d27", highlightthickness=1, highlightbackground="#34313d")
+        hero.pack(fill="x", pady=(0, 18))
+        hero_left = tk.Frame(hero, bg="#1b1d27")
+        hero_left.pack(side="left", fill="both", expand=True, padx=22, pady=20)
+        tk.Label(hero_left, text="ZERO HELP  /  RED EDITION", bg="#1b1d27", fg=self.red,
+                 font=("Segoe UI", 8, "bold")).pack(anchor="w")
+        tk.Label(hero_left, text="ТВОЁ ИГРОВОЕ\nПРОСТРАНСТВО", bg="#1b1d27", fg="#f5f5f7",
+                 font=("Segoe UI", 22, "bold"), justify="left").pack(anchor="w", pady=(8, 5))
+        tk.Label(hero_left, text="Профили, HUD-макеты и наборы интерфейсов — в одном приложении.",
+                 bg="#1b1d27", fg="#a6aab4", font=("Segoe UI", 9)).pack(anchor="w", pady=(0, 14))
+        self.button(hero_left, "ОТКРЫТЬ КАТАЛОГ", lambda: self.show_page("Каталог сборок"), True).pack(anchor="w")
+        badge = tk.Frame(hero, bg="#242631", width=170, height=150)
+        badge.pack(side="right", padx=22, pady=18)
+        badge.pack_propagate(False)
+        tk.Label(badge, text="ZH", bg="#242631", fg=self.red,
+                 font=("Segoe UI", 42, "bold")).place(relx=.5, rely=.43, anchor="center")
+        tk.Label(badge, text="LOCAL EDITION", bg="#242631", fg="#858b98",
+                 font=("Segoe UI", 7, "bold")).place(relx=.5, rely=.78, anchor="center")
+        tiles = tk.Frame(self.content, bg="#0d0e12")
+        tiles.pack(fill="x", pady=(0, 12))
+        stats = [
+            ("ПРОФИЛИ", str(len(data["profiles"])), "Сохранённые игровые профили"),
+            ("СБОРКИ", str(len(data["packs"])), "Наборы и концепции интерфейса"),
+            ("HUD-ПРОЕКТЫ", str(len(data.get("hud_projects", []))), "Твои макеты редактора")
+        ]
+        for title, value, hint in stats:
+            tile = tk.Frame(tiles, bg="#191c24", highlightthickness=1, highlightbackground="#2b303b")
+            tile.pack(side="left", fill="both", expand=True, padx=(0, 10))
+            tk.Label(tile, text=title, bg="#191c24", fg="#858b98",
+                     font=("Segoe UI", 8, "bold")).pack(anchor="w", padx=15, pady=(13, 4))
+            tk.Label(tile, text=value, bg="#191c24", fg="#f4f5f7",
+                     font=("Segoe UI", 23, "bold")).pack(anchor="w", padx=15)
+            tk.Label(tile, text=hint, bg="#191c24", fg="#858b98",
+                     font=("Segoe UI", 8)).pack(anchor="w", padx=15, pady=(0, 13))
+        columns = tk.Frame(self.content, bg="#0d0e12")
+        columns.pack(fill="x", pady=(4, 0))
+        left = tk.Frame(columns, bg="#0d0e12")
+        left.pack(side="left", fill="both", expand=True, padx=(0, 8))
+        right = tk.Frame(columns, bg="#0d0e12")
+        right.pack(side="left", fill="both", expand=True, padx=(8, 0))
+        profile_text = (p.get("name", "Без имени") + "  •  " + (p.get("character") or "Персонаж не указан")) if p else "Профиль ещё не создан"
+        pf = self.card(left, "АКТИВНЫЙ ПРОФИЛЬ", profile_text)
+        self.button(pf, "ПРОФИЛИ", lambda: self.show_page("Профили"), True).pack(anchor="w", padx=16, pady=(0, 13))
+        game_text = data.get("game_path") or "Путь к исполняемому файлу не выбран"
+        gf = self.card(right, "ЗАПУСК ИГРЫ", game_text)
+        actions = tk.Frame(gf, bg="#191c24")
+        actions.pack(anchor="w", padx=16, pady=(0, 13))
+        self.button(actions, "ВЫБРАТЬ EXE", self.pick_game).pack(side="left", padx=(0, 7))
+        self.button(actions, "ЗАПУСТИТЬ", self.launch_game, True).pack(side="left")
+        tools = self.card(self.content, "БЫСТРЫЙ ДОСТУП", "Продолжить работу над интерфейсом или создать резервную копию данных.")
+        actions = tk.Frame(tools, bg="#191c24")
+        actions.pack(anchor="w", padx=16, pady=(0, 13))
+        self.button(actions, "РЕДАКТОР HUD", lambda: self.show_page("Редактор интерфейсов")).pack(side="left", padx=(0, 7))
+        self.button(actions, "КОНСТРУКТОР", lambda: self.show_page("Конструктор")).pack(side="left", padx=(0, 7))
+        self.button(actions, "РЕЗЕРВНАЯ КОПИЯ", self.do_backup).pack(side="left")
     def pick_game(self):
         p=filedialog.askopenfilename(title="Выберите исполняемый файл игры",filetypes=[("Программы","*.exe"),("Все файлы","*.*")])
         if p: data["game_path"]=p; save_data(); self.show_page("Главная")
