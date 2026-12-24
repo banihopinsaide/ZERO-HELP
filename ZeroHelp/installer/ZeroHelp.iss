@@ -4,14 +4,14 @@ AppName=ZERO HELP
 AppVersion=0.3.0
 DefaultDirName={autopf}\ZERO HELP
 DefaultGroupName=ZERO HELP
-OutputDir=..\dist
+OutputDir=..\..\dist
 OutputBaseFilename=ZERO-HELP-Setup-0.3.0
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
 
 [Files]
-Source: "..\dist\ZeroHelp\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\..\dist\ZeroHelp\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\ZERO HELP"; Filename: "{app}\ZeroHelp.exe"
