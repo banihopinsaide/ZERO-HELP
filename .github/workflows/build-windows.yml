@@ -4,7 +4,9 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "source_bundle.b64"
+      - "ZeroHelp/src/zero_help.py"
+      - "ZeroHelp/installer/**"
+      - "ZeroHelp/requirements.txt"
       - ".github/workflows/build-windows.yml"
 
 jobs:
@@ -13,16 +15,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Restore project sources
+      - name: Prepare source folder
         shell: pwsh
         run: |
-          certutil -decode source_bundle.b64 source_bundle.tar.gz
-          tar -xzf source_bundle.tar.gz
+          New-Item -ItemType Directory -Force src | Out-Null
           Copy-Item -Force ZeroHelp/src/zero_help.py src/zero_help.py
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check Python syntax
+        run: python -m py_compile ZeroHelp/src/zero_help.py
       - name: Install PyInstaller
         run: python -m pip install --upgrade pyinstaller
       - name: Build application
@@ -31,7 +34,7 @@ jobs:
         run: choco install innosetup --yes --no-progress
       - name: Build installer
         shell: cmd
-        run: '"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\ZeroHelp.iss'
+        run: '"C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe" installer\\ZeroHelp.iss'
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
